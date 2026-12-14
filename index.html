@@ -2,214 +2,734 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>School Announcement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YSD 14 | East Fairview Student Hub</title>
+  <link rel="icon" href="https://www.classlink.com/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      background-color: #2b1b17;
-      color: #e67e22;
-      font-family: 'Arial Black', Gadget, sans-serif;
-      text-align: center;
-      padding: 30px;
+    :root {
+      --bg-overlay: rgba(15, 23, 42, 0.62);
+      --glass-bg: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent-red: #dc2626;
+      --accent-green: #15803d;
+      --accent-blue: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      box-sizing: border-box;
-    }
-
-    .container {
-      border: 5px solid #d35400;
-      padding: 40px;
-      border-radius: 15px;
-      background-color: #1a0f0d;
-      display: inline-block;
-      min-width: 600px;
-      max-width: 700px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      position: relative;
-    }
-
-    h1 {
-      font-size: 3.5rem;
-      text-shadow: 3px 3px #000, 0 0 20px #e67e22;
-      margin: 0 0 20px 0;
-    }
-
-    p {
-      color: #ffffff;
-      font-size: 1.5rem;
-      font-family: 'Arial', sans-serif;
-    }
-
-    .signature {
-      font-size: 1.1rem;
-      color: #f39c12;
-      font-style: italic;
-      font-family: 'Comic Sans MS', 'Arial', sans-serif;
-      margin-top: 15px;
-    }
-
-    .emoji {
-      font-size: 5rem;
-      user-select: none;
-    }
-
-    /* Secret Easter Egg Trigger */
-    .easter-egg-trigger {
-      cursor: pointer;
-      display: inline-block;
-      transition: transform 0.15s ease;
-    }
-    .easter-egg-trigger:active {
-      transform: scale(1.2);
-    }
-
-    .instruction {
-      color: #888888;
-      font-size: 1rem;
-      font-family: sans-serif;
-      margin-top: 25px;
-    }
-
-    /* Hidden Game Section */
-    #game-section {
-      margin-top: 30px;
-      padding-top: 20px;
-      border-top: 2px dashed #d35400;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: all 0.5s ease;
+      background-color: #0f172a;
+      background-image: 
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+        url('east-fairview-school.jpg.png'),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0b192c 100%);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      color: var(--text-dark);
+      overflow-x: hidden;
     }
 
     .hidden {
       display: none !important;
     }
 
+    /* --- SUBTLE SNOWFALL CANVAS --- */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* --- MAIN WRAPPER & CENTERED HEADER --- */
+    .main-wrapper {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .school-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .district-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dc2626, #15803d);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .school-header h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.6px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    /* --- BENTO GRID --- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .bento-tile {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Left Primary Tile */
+    .hero-tile {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.93));
+    }
+
+    .season-tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--accent-green);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .hero-tile h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-tile p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .btn-launch-big {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-launch-big:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px rgba(37, 99, 235, 0.4);
+    }
+
+    .direct-url-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .direct-url-note a {
+      color: var(--accent-blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .direct-url-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Right Column Stack */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .action-tile {
+      padding: 24px;
+    }
+
+    .action-tile h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .tile-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .tile-link:last-child {
+      margin-bottom: 0;
+    }
+
+    .tile-link:hover {
+      border-color: #94a3b8;
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .tile-link-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Holiday Status Card */
+    .holiday-card {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #ffffff;
+      border: none;
+      padding: 24px;
+    }
+
+    .holiday-card h3 {
+      color: #fecaca;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .holiday-card p {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #fef2f2;
+      margin-bottom: 16px;
+    }
+
+    .btn-open-card {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+      transition: background 0.2s ease;
+    }
+
+    .btn-open-card:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+    }
+
+    /* --- TWO-COLUMN HOLIDAY POSTCARD MODAL --- */
+    .announcement-backdrop {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .postcard-modal {
+      width: 100%;
+      max-width: 660px;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      border: 3px solid #f8fafc;
+    }
+
+    /* Left Snowy Pine & Gold Ribbon Panel */
+    .postcard-art-panel {
+      background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
+      position: relative;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      border-right: 4px solid #f59e0b;
+    }
+
+    .postcard-art-panel::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1.5px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .tree-trigger {
+      font-size: 4.5rem;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      transition: transform 0.18s ease;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tree-trigger:hover {
+      transform: scale(1.08);
+    }
+
+    .tree-trigger:active {
+      transform: scale(1.18);
+    }
+
+    .postcard-stamp {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    /* Right Message Panel */
+    .postcard-content-panel {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fffbeb;
+      color: #1e293b;
+    }
+
+    .postcard-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b91c1c;
+      margin-bottom: 8px;
+    }
+
+    .postcard-content-panel h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .postcard-content-panel p {
+      font-size: 0.96rem;
+      color: #334155;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .postcard-signature {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #15803d;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .btn-dismiss-postcard {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s ease;
+    }
+
+    .btn-dismiss-postcard:hover {
+      background: #b91c1c;
+    }
+
+    /* Embedded Secret Present Catcher Mini-Game */
+    #game-section {
+      grid-column: 1 / -1;
+      background: #06121e;
+      padding: 20px 28px 26px;
+      border-top: 3px solid #f59e0b;
+      color: #ffffff;
+    }
+
     .game-header {
       display: flex;
       justify-content: space-between;
-      width: 100%;
       align-items: center;
       margin-bottom: 10px;
     }
 
     .game-title {
-      font-size: 1.5rem;
-      color: #f1c40f;
+      font-size: 1rem;
+      color: #fbbf24;
+      font-weight: 800;
     }
 
     .close-btn {
-      background: #c0392b;
-      color: white;
+      background: #dc2626;
+      color: #ffffff;
       border: none;
       padding: 5px 12px;
-      border-radius: 5px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: bold;
-    }
-
-    .game-canvas-container {
-      position: relative;
-      width: 500px;
-      height: 350px;
-      border: 3px solid #f39c12;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #110806;
-    }
-
-    canvas {
-      display: block;
-      background: linear-gradient(to bottom, #2c1d11, #150a08);
-    }
-
-    /* Lock Overlay Screen */
-    .lock-screen {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(20, 10, 8, 0.95);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: #ffffff;
-      padding: 20px;
-      box-sizing: border-box;
-      z-index: 10;
-    }
-
-    .lock-screen h2 {
-      color: #e74c3c;
-      margin-bottom: 10px;
-      font-size: 1.8rem;
-    }
-
-    .lock-screen p {
-      font-size: 1.1rem;
-      color: #f39c12;
     }
 
     .hud {
       display: flex;
       justify-content: space-between;
-      width: 500px;
-      font-family: 'Arial', sans-serif;
-      font-size: 1.2rem;
-      color: #ffffff;
+      font-size: 0.9rem;
+      color: #e2e8f0;
       margin-bottom: 8px;
+    }
+
+    .game-canvas-container {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #0a1f36, #06121e);
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .lock-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 18, 30, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .lock-screen h3 {
+      color: #f87171;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .lock-screen p {
+      color: #fbbf24;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 768px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .postcard-modal {
+        grid-template-columns: 1fr;
+      }
+      .postcard-art-panel {
+        border-right: none;
+        border-bottom: 4px solid #f59e0b;
+        padding: 24px;
+      }
+      .school-header h1 {
+        font-size: 1.85rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="emoji">
-      <span id="turkey-trigger" class="easter-egg-trigger" title="???">🦃</span> 🍂 🍁
-    </div>
-    <h1>HAPPY THANKSGIVING WEEK!</h1>
-    <p>Wishing you a wonderful week of learning and gratitude!</p>
-    <p>Enjoy your upcoming break with family and friends! 🥧</p>
-    <p class="signature">- Sent from You-Know-Who 🍂✨</p>
+  <!-- Background Snowfall -->
+  <canvas id="snow-canvas"></canvas>
 
-    <!-- Hidden Game Area -->
-    <div id="game-section" class="hidden">
-      <div class="game-header">
-        <span class="game-title">🎉 Secret Turkey Catcher!</span>
-        <button id="close-game" class="close-btn">✕ Hide</button>
-      </div>
+  <!-- ================= MAIN BENTO DASHBOARD ================= -->
+  <main class="main-wrapper">
+    
+    <!-- Centered School Header -->
+    <header class="school-header">
+      <h1>East Fairview School</h1>
+    </header>
 
-      <div class="hud">
-        <span>Score: <strong id="score">0</strong></span>
-        <span>Time: <strong id="timer">30</strong>s</span>
-      </div>
-
-      <div class="game-canvas-container">
-        <!-- Locked Message Screen -->
-        <div id="lock-screen" class="lock-screen hidden">
-          <h2>🔒 Game Locked</h2>
-          <p>You've already played your turn for Thanksgiving Week!</p>
-          <p id="final-recorded-score" style="margin-top: 15px; color: #fff;"></p>
+    <div class="bento-grid">
+      
+      <!-- Left Primary Tile: ClassLink Launchpad -->
+      <div class="bento-tile hero-tile">
+        <div>
+          <span class="season-tag">❄️ Winter Term 2026</span>
+          <h2>Student Launchpad</h2>
+          <p>Sign in with your district credentials to open ClassLink, Google Classroom, and digital learning tools.</p>
         </div>
 
-        <canvas id="gameCanvas" width="500" height="350"></canvas>
+        <div>
+          <button class="btn-launch-big" id="launch-classlink-btn">
+            <span>Sign In With ClassLink</span>
+            <span>→</span>
+          </button>
+          <div class="direct-url-note">
+            Direct login URL: <a href="https://login.classlink.com/my/ysd14" target="_top">login.classlink.com/my/ysd14</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column Stack -->
+      <div class="side-stack">
+        
+        <!-- Quick Links Tile -->
+        <div class="bento-tile action-tile">
+          <h3>Quick Links</h3>
+          
+          <a href="https://www.eastfairview.k12.nd.us/" target="_blank" rel="noopener noreferrer" class="tile-link">
+            <span class="tile-link-left"><span>🏫</span> Official School Website</span>
+            <span>↗</span>
+          </a>
+
+          <a href="mailto:Lander.Monson@k12.nd.us?subject=Password%20Reset%20Request" class="tile-link">
+            <span class="tile-link-left"><span>🔑</span> Request Password Reset</span>
+            <span>›</span>
+          </a>
+        </div>
+
+        <!-- Seasonal Notice Tile -->
+        <div class="bento-tile holiday-card">
+          <h3>🎅 Holiday Notice</h3>
+          <p>Happy Holidays from East Fairview School! Have a safe and restful Winter Break.</p>
+          <button class="btn-open-card" id="open-announcement-btn">Open Holiday Card 🎄</button>
+        </div>
+
       </div>
     </div>
+  </main>
 
-    <div class="instruction">(Please close this tab to return to work)</div>
+  <footer class="footer">
+    © Yellowstone School District 14 • Technology & Information Systems
+  </footer>
+
+  <!-- ================= TWO-COLUMN HOLIDAY POSTCARD MODAL ================= -->
+  <div id="announcement-modal" class="announcement-backdrop hidden">
+    <div class="postcard-modal">
+      
+      <!-- Left Snowy Pine & Gold Ribbon Panel -->
+      <div class="postcard-art-panel">
+        <span id="tree-trigger" class="tree-trigger" title="Click me!">🎄</span>
+        <span class="postcard-stamp">❄️ Winter 2026 ❄️</span>
+      </div>
+
+      <!-- Right Message Panel -->
+      <div class="postcard-content-panel">
+        <div>
+          <div class="postcard-tag">Season's Greetings</div>
+          <h2>Happy Holidays, Students!</h2>
+          <p>Wishing all East Fairview students a joyful holiday season and a safe, restful Winter Break!</p>
+          <p>Remember to plug in your Chromebooks before break begins. 🎁</p>
+          <div class="postcard-signature">- Sent from IT 🦌✨</div>
+        </div>
+
+        <button class="btn-dismiss-postcard" id="dismiss-announcement-btn">Got It / Close</button>
+      </div>
+
+      <!-- Embedded Secret Present Catcher Mini-Game -->
+      <div id="game-section" class="hidden">
+        <div class="game-header">
+          <span class="game-title">🎄 Secret Present Catcher!</span>
+          <button id="close-game" class="close-btn">✕ Hide</button>
+        </div>
+
+        <div class="hud">
+          <span>Score: <strong id="score">0</strong></span>
+          <span>Time: <strong id="timer">30</strong>s</span>
+        </div>
+
+        <div class="game-canvas-container">
+          <div id="lock-screen" class="lock-screen hidden">
+            <h3>🔒 Game Locked</h3>
+            <p>You've already played your turn for Christmas!</p>
+            <p id="final-recorded-score" style="margin-top: 8px; color: #ffffff; font-weight: 700;"></p>
+          </div>
+
+          <canvas id="gameCanvas" width="600" height="230"></canvas>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <script>
-    // Game & State Management
-    let clickCount = 0;
-    const turkeyTrigger = document.getElementById('turkey-trigger');
+    // --- SUBTLE BACKGROUND SNOWFALL ---
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 65; i++) {
+      snowflakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 3 + 1,
+        d: Math.random() * 1 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCtx.fillStyle = "rgba(255, 255, 255, 0.65)";
+      snowCtx.beginPath();
+      for (let f of snowflakes) {
+        snowCtx.moveTo(f.x, f.y);
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      snowCtx.fill();
+      for (let f of snowflakes) {
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    // --- ONE-TIME-FOREVER ANNOUNCEMENT CONTROL ---
+    // Update this version string (e.g., "v2") whenever you want the popup to appear once again for everyone.
+    const ANNOUNCEMENT_VERSION = "ysd14_holiday_card_v1";
+
+    const announcementModal = document.getElementById('announcement-modal');
+    const dismissBtn = document.getElementById('dismiss-announcement-btn');
+    const openAnnouncementBtn = document.getElementById('open-announcement-btn');
+
+    if (!localStorage.getItem(ANNOUNCEMENT_VERSION)) {
+      announcementModal.classList.remove('hidden');
+    }
+
+    dismissBtn.addEventListener('click', () => {
+      localStorage.setItem(ANNOUNCEMENT_VERSION, 'true');
+      announcementModal.classList.add('hidden');
+    });
+
+    openAnnouncementBtn.addEventListener('click', () => {
+      announcementModal.classList.remove('hidden');
+    });
+
+    // ClassLink Navigation
+    document.getElementById('launch-classlink-btn').addEventListener('click', () => {
+      window.open("https://login.classlink.com/my/ysd14", '_top');
+    });
+
+    // --- SECRET PRESENT CATCHER MINI-GAME (ONE-TIME PLAY LOCKOUT) ---
+    const GAME_PLAYED_KEY = "christmasGamePlayed2026";
+    const GAME_SCORE_KEY = "christmasGameScore2026";
+
+    const treeTrigger = document.getElementById('tree-trigger');
     const gameSection = document.getElementById('game-section');
-    const closeBtn = document.getElementById('close-game');
+    const closeGameBtn = document.getElementById('close-game');
     const lockScreen = document.getElementById('lock-screen');
     const finalRecordedScore = document.getElementById('final-recorded-score');
 
@@ -224,52 +744,56 @@
     let timerInterval = null;
     let isPlaying = false;
 
-    // Game Objects
-    const basket = { x: 210, y: 300, width: 80, height: 30, speed: 7 };
+    const sleigh = { x: 260, y: 192, width: 70, height: 25, speed: 8 };
     let items = [];
     const keys = {};
 
-    // Check localStorage status
     function hasPlayedBefore() {
-      return localStorage.getItem('thanksgivingGamePlayed') === 'true';
+      return localStorage.getItem(GAME_PLAYED_KEY) === 'true';
     }
 
-    // Secret 3-Click Trigger
-    turkeyTrigger.addEventListener('click', () => {
-      clickCount++;
-
+    treeTrigger.addEventListener('click', () => {
+      gameSection.classList.remove('hidden');
       if (hasPlayedBefore()) {
-        alert("🔒 You've already played your turn for Thanksgiving Week!");
-        return;
-      }
-
-      if (clickCount >= 3) {
-        gameSection.classList.remove('hidden');
-        clickCount = 0;
+        showLockScreen();
+      } else if (!isPlaying) {
         startMiniGame();
       }
     });
 
-    // Hide game section
-    closeBtn.addEventListener('click', () => {
+    closeGameBtn.addEventListener('click', () => {
       gameSection.classList.add('hidden');
+      if (isPlaying) {
+        endGame();
+      }
     });
 
-    // Key Listeners
-    window.addEventListener('keydown', (e) => keys[e.key] = true);
-    window.addEventListener('keyup', (e) => keys[e.key] = false);
+    window.addEventListener('keydown', (e) => { keys[e.key] = true; });
+    window.addEventListener('keyup', (e) => { keys[e.key] = false; });
 
-    // Canvas Touch / Mouse movement
     canvas.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect();
-      basket.x = e.clientX - rect.left - basket.width / 2;
+      const scaleX = canvas.width / rect.width;
+      sleigh.x = (e.clientX - rect.left) * scaleX - sleigh.width / 2;
     });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const touch = e.touches[0];
+      sleigh.x = (touch.clientX - rect.left) * scaleX - sleigh.width / 2;
+    }, { passive: false });
 
     function startMiniGame() {
       if (hasPlayedBefore()) {
         showLockScreen();
         return;
       }
+
+      // Immediately lock single turn upon starting so refreshing mid-game cannot bypass limit
+      localStorage.setItem(GAME_PLAYED_KEY, 'true');
+      localStorage.setItem(GAME_SCORE_KEY, '0');
 
       isPlaying = true;
       score = 0;
@@ -278,7 +802,6 @@
       scoreEl.textContent = score;
       timerEl.textContent = timeLeft;
 
-      // Timer Interval
       timerInterval = setInterval(() => {
         timeLeft--;
         timerEl.textContent = timeLeft;
@@ -287,23 +810,22 @@
         }
       }, 1000);
 
-      // Start loop
       gameLoop();
     }
 
     function spawnItem() {
-      if (Math.random() < 0.04) {
+      if (Math.random() < 0.045) {
         const types = [
-          { symbol: '🦃', points: 10 },
-          { symbol: '🍂', points: 5 },
-          { symbol: '🥧', points: 15 },
-          { symbol: '💣', points: -10 }
+          { symbol: '🎁', points: 10 },
+          { symbol: '🍬', points: 5 },
+          { symbol: '🔔', points: 15 },
+          { symbol: '🪨', points: -10 }
         ];
         const selected = types[Math.floor(Math.random() * types.length)];
         items.push({
           x: Math.random() * (canvas.width - 30),
-          y: -30,
-          speed: 2 + Math.random() * 3,
+          y: -25,
+          speed: 2.2 + Math.random() * 2.8,
           ...selected
         });
       }
@@ -312,48 +834,41 @@
     function gameLoop() {
       if (!isPlaying) return;
 
-      // Clear
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Move Basket
-      if (keys['ArrowLeft'] || keys['a']) basket.x -= basket.speed;
-      if (keys['ArrowRight'] || keys['d']) basket.x += basket.speed;
+      if (keys['ArrowLeft'] || keys['a'] || keys['A']) sleigh.x -= sleigh.speed;
+      if (keys['ArrowRight'] || keys['d'] || keys['D']) sleigh.x += sleigh.speed;
 
-      // Keep basket in bounds
-      if (basket.x < 0) basket.x = 0;
-      if (basket.x + basket.width > canvas.width) basket.x = canvas.width - basket.width;
+      if (sleigh.x < 0) sleigh.x = 0;
+      if (sleigh.x + sleigh.width > canvas.width) sleigh.x = canvas.width - sleigh.width;
 
-      // Draw Basket
-      ctx.font = '30px Sans-Serif';
-      ctx.fillText('🧺', basket.x + 20, basket.y + 25);
+      ctx.font = '28px Sans-Serif';
+      ctx.fillText('🛷', sleigh.x + 15, sleigh.y + 22);
 
-      // Spawn & Process Items
       spawnItem();
 
       for (let i = items.length - 1; i >= 0; i--) {
         const item = items[i];
         item.y += item.speed;
 
-        // Draw Item
-        ctx.font = '24px Sans-Serif';
+        ctx.font = '22px Sans-Serif';
         ctx.fillText(item.symbol, item.x, item.y);
 
-        // Collision Check
         if (
-          item.y >= basket.y - 10 &&
-          item.y <= basket.y + basket.height &&
-          item.x >= basket.x - 10 &&
-          item.x <= basket.x + basket.width
+          item.y >= sleigh.y - 10 &&
+          item.y <= sleigh.y + sleigh.height &&
+          item.x >= sleigh.x - 10 &&
+          item.x <= sleigh.x + sleigh.width
         ) {
           score += item.points;
           if (score < 0) score = 0;
           scoreEl.textContent = score;
+          localStorage.setItem(GAME_SCORE_KEY, String(score));
           items.splice(i, 1);
           continue;
         }
 
-        // Out of bounds
-        if (item.y > canvas.height + 30) {
+        if (item.y > canvas.height + 25) {
           items.splice(i, 1);
         }
       }
@@ -366,15 +881,14 @@
       clearInterval(timerInterval);
       cancelAnimationFrame(gameLoopId);
 
-      // Save lock state in localStorage
-      localStorage.setItem('thanksgivingGamePlayed', 'true');
-      localStorage.setItem('thanksgivingGameScore', score);
+      localStorage.setItem(GAME_PLAYED_KEY, 'true');
+      localStorage.setItem(GAME_SCORE_KEY, String(score));
 
       showLockScreen();
     }
 
     function showLockScreen() {
-      const savedScore = localStorage.getItem('thanksgivingGameScore') || score;
+      const savedScore = localStorage.getItem(GAME_SCORE_KEY) || score;
       finalRecordedScore.textContent = `Final Score: ${savedScore} pts`;
       lockScreen.classList.remove('hidden');
     }
